@@ -31,4 +31,4 @@ jobs:
 
       - name: Publish to NPM
         working-directory: assets
-        run: npm publish --provenance
+        run: npm publish
