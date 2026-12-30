@@ -113,20 +113,8 @@ jobs:
           git push origin "HEAD:${GITHUB_REF_NAME}"
           git push origin "$TAG"
 
-  publish:
-    needs: update-assets
-    if: needs.update-assets.outputs.bump != 'none'
-
-    permissions:
-      contents: read
-      id-token: write
-
-    uses: ./.github/workflows/publish.yml
-    with:
-      tag: ${{ needs.update-assets.outputs.tag }}
-
   release:
-    needs: [update-assets, publish]
+    needs: [update-assets]
     if: needs.update-assets.outputs.bump != 'none'
 
     runs-on: ubuntu-latest

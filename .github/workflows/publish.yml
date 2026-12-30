@@ -1,12 +1,8 @@
 name: Publish package
 
 on:
-  workflow_call:
-    inputs:
-      tag:
-        description: The tag whose contents should be published
-        required: true
-        type: string
+  release:
+    types: [published]
 
 jobs:
   publish:
@@ -19,10 +15,8 @@ jobs:
     steps:
       - name: Check out tag
         uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.tag }}
 
-      - name: Set up Node.js
+      - name: Set up Node
         uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -31,4 +25,4 @@ jobs:
 
       - name: Publish to NPM
         working-directory: assets
-        run: npm publish
+        run: npm publish --provenance
