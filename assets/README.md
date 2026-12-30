@@ -4,13 +4,7 @@ AXA UI Kit assets: SVG icons and brand assets, generated from Figma.
 
 ## Installation
 
-This package is published to GitHub Packages. Point the `@axa-ch` scope at the GitHub registry in your `.npmrc`:
-
-```ini
-@axa-ch:registry=https://npm.pkg.github.com
-```
-
-Then install:
+To install this package run:
 
 ```sh
 npm install @axa-ch/ui-kit-assets
